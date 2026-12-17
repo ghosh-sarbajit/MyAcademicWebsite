@@ -47,6 +47,7 @@
         ['IEEE S&P', 'IEEE Symposium on Security and Privacy', 'A*', 'sp', 'sec', 'S&P (Oakland)'],
         ['ACM CCS', 'ACM Conference on Computer and Communications Security', 'A*', 'ccs', 'sec', 'CCS'],
         ['USENIX Security', 'USENIX Security Symposium', 'A*', 'uss', 'sec', 'USENIX Security'],
+        ['NDSS', 'Network and Distributed System Security Symposium', 'A*', 'ndss', 'sec', 'NDSS'],
         ['IEEE EuroS&P', 'IEEE European Symposium on Security and Privacy', 'A', 'eurosp', 'sec', 'Euro S&P'],
         ['ESORICS', 'European Symposium on Research in Computer Security', 'A', 'esorics', 'sec', 'ESORICS'],
         ['PETS / PoPETs', 'Privacy Enhancing Technologies Symposium', 'A', 'pet', 'sec', 'PETS', 'PETS'],
