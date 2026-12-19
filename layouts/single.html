@@ -1,4 +1,4 @@
-{{- /* Copy of the HugoBlox blox module's layouts/single.html (v0.0.0-20260219145709-764756ab501c). One change: the comma between authors no longer depends on the next author having an avatar ("if and $i (not $avatar)" became "if $i"), so it is not dropped before the site owner's name. */ -}}
+{{- /* Copy of the HugoBlox blox module's layouts/single.html (v0.0.0-20260219145709-764756ab501c). Two changes. One: the comma between authors no longer depends on the next author having an avatar ("if and $i (not $avatar)" became "if $i"), so it is not dropped before the site owner's name. Two: the data-pagefind-body markers are removed, because Pagefind indexes only marked pages once any page has one, which left every other page out of site search (pagefind.yml leaves out the navbar and footer instead). */ -}}
 {{ define "main" }}
 
 {{ $pub_type_csl := "" }}
@@ -38,7 +38,7 @@
         {{ end }}
       {{ end }}
 
-      <h1 class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title" data-pagefind-body>
+      <h1 class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100" data-pagefind-meta="title">
         {{/* Inline icon before title if specified */}}
         {{ if $cover }}
           {{ $icon_config := .Params.cover.icon | default (dict) }}
@@ -303,7 +303,7 @@
       </div>
       {{ end }}
 
-      <div class="prose prose-slate lg:prose-xl dark:prose-invert" data-pagefind-body>
+      <div class="prose prose-slate lg:prose-xl dark:prose-invert">
         {{ with .Section }}
           <span data-pagefind-filter="type" style="display:none;">{{ . }}</span>
         {{ end }}

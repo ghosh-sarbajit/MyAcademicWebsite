@@ -1,0 +1,10 @@
+# Pagefind (site search) settings, read by `pnpm run pagefind` from the repo root.
+# Index the homepage and these sections. Tag and publication-type pages are left out: they
+# only repeat paper summaries and would rank above the papers. Add a new section here.
+glob: "{index.html,apps/**/*.html,experience/**/*.html,publications/**/*.html,writing/**/*.html,preprints/**/*.html}"
+# These parts repeat on every page, so they are left out of the index.
+exclude_selectors:
+  - ".page-header"                # navbar
+  - "[x-data='searchModal()']"    # the search box itself
+  - ".hb-sidebar-container"      # menu sidebar (small screens)
+  - "footer"
