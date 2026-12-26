@@ -19,13 +19,13 @@ workflow builds the site and publishes it.
 | Publications | `content/publications/<paper>/index.md` + `cite.bib` |
 | Writing (essays) | `content/writing/<post>/index.md` |
 | Writing page design | `layouts/writing/`, `static/writing/style.css` |
-| Apps (Literature Finder, Citation Download, BibTeX Cleaner, DP Budget Calculator, Upcoming Security/ML Conferences) | `content/apps/`, `layouts/apps/`, `layouts/_partials/apps/`, `static/apps/` |
+| Apps (Literature Finder, Citation Download, BibTeX Cleaner, DP Budget Calculator, Upcoming Security/ML Conferences, Random Password Generator) | `content/apps/`, `layouts/apps/`, `layouts/_partials/apps/`, `static/apps/` |
 | Site name, SEO, theme | `config/_default/params.yaml` |
 | Navigation menu | `config/_default/menus.yaml` |
 
 ## Apps
 
-The **Apps** menu holds six tools that run entirely in the visitor's browser. The first two are JavaScript versions of
+The **Apps** menu holds seven tools that run entirely in the visitor's browser. The first two are JavaScript versions of
 `scrape.py` and `citationDownload.py` from [MyBibliography](https://github.com/ghosh-sarbajit/MyBibliography):
 
 - **Literature Finder** (`static/apps/literature-finder.js`) searches arXiv for recent papers on the topics in `TOPICS`
@@ -51,6 +51,10 @@ The **Apps** menu holds six tools that run entirely in the visitor's browser. Th
   for security, [CCF Deadlines](https://github.com/ccfddl/ccf-deadlines) for machine learning (FAccT from Hugging
   Face's [AI Deadlines](https://github.com/huggingface/ai-deadlines)). Missing or wrong dates are fixed with a pull
   request to those repositories.
+- **Random Password Generator** (`static/apps/password-generator.js`) draws each character uniformly from the chosen
+  pool with `crypto.getRandomValues` and rejection sampling (no modulo bias). It shows the entropy L·log2(N), how far it
+  is below the maximum L·log2(94), and the password's character (Shannon) entropy; "Generate 100" keeps the one with the
+  highest character entropy.
 
 Visitors can load their `.bib` files so known papers are skipped; only titles and keys are kept, in their browser.
 Services that do not allow cross-site requests are reached through public CORS proxies, or a proxy set under *Settings*.

@@ -43,6 +43,10 @@ main:
     parent: apps
     url: apps/ml-conferences/
     weight: 6
+  - name: Random Password Generator
+    parent: apps
+    url: apps/password-generator/
+    weight: 7
   - name: All apps
     parent: apps
     url: apps/

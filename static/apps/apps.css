@@ -317,3 +317,10 @@ pre.bib-out{max-height:560px;overflow:auto;white-space:pre-wrap;word-break:break
 .dp-plain.ok{border-left-color:#d39b1f;}
 .dp-plain.bad{border-left-color:#d0473b;}
 .app-form .row .hint{align-self:center;}
+
+/* ---------- Random Password Generator ---------- */
+.pw-box{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px;}
+.body code.pw-text{flex:1 1 260px;font-family:var(--mono);font-size:1.15rem;padding:12px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--card);overflow-wrap:anywhere;word-break:break-all;}
+.pw-list{margin:10px 0 0;padding-left:2.4em;font-size:.85rem;columns:2 320px;}
+.pw-list li{margin:2px 0;break-inside:avoid;}
+.pw-list code{word-break:break-all;}
