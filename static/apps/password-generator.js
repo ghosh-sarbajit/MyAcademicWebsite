@@ -131,22 +131,35 @@
         <button type="button" class="btn" data-copy>Copy</button>
       </div>
       ${extra}
-      <div class="dp-results">
-        <div class="dp-result best"><p class="label">Entropy of the password</p>
-          <p class="dp-num"><b>${f2(g)}</b> bits</p>
-          <p class="hint">${L} characters, each picked from ${N}: ${L} × log<sub>2</sub>(${N}) = ${f2(g)} bits, that is 2<sup>${f2(g)}</sup> equally likely passwords.</p></div>
-        <div class="dp-result"><p class="label">Below the maximum</p>
-          <p class="dp-num"><b>${f2(gMax - g)}</b> bits less (${pct(gMax - g, gMax)}%)</p>
-          <p class="hint">The maximum for ${L} characters is ${f2(gMax)} bits, with all ${FULL.length} printable characters
-            (every kind ticked, nothing excluded). ${gMax - g < 1e-9 ? 'These settings reach it.' : `Your settings leave out ${FULL.length - N} of them.`}</p></div>
-        <div class="dp-result"><p class="label">Character entropy</p>
-          <p class="dp-num"><b>${f2(c)}</b> of at most ${f2(cMax)} bits</p>
-          <p class="hint">${cMax - c < 1e-9 ? 'No character repeats more than it has to, so this is the most it can be.'
-            : `${f2(cMax - c)} bits (${pct(cMax - c, cMax)}%) below its most, because some characters repeat.`}</p></div>
+      <div class="pw-score">
+        <div class="pw-max">
+          <span class="label">Maximum possible entropy</span>
+          <span class="pw-max-num"><b>${f2(gMax)}</b> bits</span>
+          <span class="hint">length ${L} × log<sub>2</sub>(${FULL.length}) — all ${FULL.length} printable characters, nothing excluded</span>
+        </div>
+        ${scoreRow('Entropy of this password', g, gMax,
+          `${L} × log<sub>2</sub>(${N}) with your ${N} characters. ${gMax - g < 1e-9 ? 'Equal to the maximum.'
+            : `${f2(gMax - g)} bits (${pct(gMax - g, gMax)}%) below the maximum, because your settings leave out ${FULL.length - N} characters.`}`)}
+        ${scoreRow('Character entropy of this password', c, cMax,
+          `How varied this password is; at most ${f2(cMax)} bits for ${L} characters from ${N}. ${cMax - c < 1e-9 ? 'No character repeats more than it has to.'
+            : `${f2(cMax - c)} bits (${pct(cMax - c, cMax)}%) below its most, because some characters repeat.`}`)}
+        <p class="hint pw-key">Bits = entropy, log<sub>2</sub> of the number of equally likely passwords; each extra bit doubles the guesses needed.</p>
       </div>
       <p class="dp-plain ${level[1]}"><b>In plain words:</b> ${f2(g)} bits is <b>${level[0]}</b>.
         Someone who knows exactly how this password was made, and tries ten billion guesses a second, would need about
         ${esc(crackTime(g))} on average to find it.</p>`;
+  }
+
+  // one row of the entropy panel: bits out of `max`, with a bar for the share
+  function scoreRow(label, bits, max, hint) {
+    const s = max > 0 ? Math.min(100, Math.floor(100 * bits / max + 1e-9)) : 0;
+    const cls = s >= 95 ? 'good' : s >= 75 ? 'ok' : 'bad';
+    return `<div class="pw-row">
+        <div class="pw-row-head"><span class="label">${label}</span>
+          <span class="pw-bits"><b>${f2(bits)}</b> of ${f2(max)} bits</span></div>
+        <div class="pw-bar" role="img" aria-label="${f2(bits)} of ${f2(max)} bits"><span class="${cls}" style="width:${s}%"></span></div>
+        <p class="hint">${hint}</p>
+      </div>`;
   }
 
   // the average time to find a password with `bits` of entropy at 1e10 guesses a second
