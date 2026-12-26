@@ -329,12 +329,9 @@ pre.bib-out{max-height:560px;overflow:auto;white-space:pre-wrap;word-break:break
 .pw-max{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--rule);}
 .pw-max-num{font-family:var(--mono);font-size:1.05rem;}
 .pw-max-num b{font-size:1.35rem;color:var(--ink);}
-.pw-row-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;}
+.pw-row-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 4px;}
 .pw-bits{font-family:var(--mono);font-size:.92rem;color:var(--ink-2);}
 .pw-bits b{color:var(--ink);}
-.pw-bar{height:8px;border-radius:999px;background:var(--rule);overflow:hidden;margin:6px 0 4px;}
-.pw-bar span{display:block;height:100%;border-radius:999px;}
-.pw-bar .good{background:#2e9e5b;}.pw-bar .ok{background:#d39b1f;}.pw-bar .bad{background:#d0473b;}
 .pw-score .hint{margin:0;}
 .pw-key{border-top:1px solid var(--rule);padding-top:10px;}
 /* show every password character as typed: no "->" arrow or other font ligatures */
